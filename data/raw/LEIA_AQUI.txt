@@ -1,0 +1,8 @@
+A planilha enviada NAO possui as 101.766 linhas de dados. Ela descreve o dataset.
+Execute na pasta raiz:
+  python -m scripts.baixar_dados
+O script salva aqui os arquivos oficiais diabetic_data.csv e IDS_mapping.csv.
+Se a rede impedir o download, acesse:
+https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008
+Extraia ambos os CSVs neste diretorio.
+Fonte: UCI, dataset #296, CC BY 4.0.

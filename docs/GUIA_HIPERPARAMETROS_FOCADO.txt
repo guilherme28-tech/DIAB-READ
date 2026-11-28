@@ -1,0 +1,38 @@
+DIAB-READ | Atualizacao de hiperparametros com perfil "acuracia_focada"
+
+O QUE MUDA
+- Adiciona um terceiro perfil ao treinamento: --perfil acuracia_focada.
+- Preserva os perfis existentes: original e otimizado.
+- Mantem classificacao em 3 classes, separacao por paciente e 3 dobras de CV.
+- Compara 4 configuracoes de regressao logistica, 8 de arvore de decisao
+  e 16 de floresta aleatoria (28 configuracoes, 84 ajustes em 3 dobras).
+- A busca nao altera o numero de registros do treino final nem do teste.
+
+INSTALACAO NO PROJETO QUE VOCE JA POSSUI
+1. Feche o Streamlit e o treinamento, caso estejam abertos.
+2. Faca backup de scripts/treinar_modelos.py e dos resultados atuais.
+3. Extraia este ZIP dentro da pasta projeto_diabetes_bigdata.
+   A pasta scripts do ZIP deve ficar sobre a pasta scripts existente.
+4. Confirme que o arquivo scripts/treinar_modelos.py foi substituido.
+
+TREINAMENTO (POWER SHELL, dentro da pasta projeto_diabetes_bigdata)
+.\.venv\Scripts\python.exe -m scripts.treinar_modelos --perfil acuracia_focada --criterio acuracia --tuning-max-rows 12000 --n-jobs 2
+
+PARA ATUALIZAR MATERIAIS E PAINEL
+.\.venv\Scripts\python.exe -m scripts.gerar_relatorio
+.\.venv\Scripts\python.exe -m scripts.gerar_slides
+.\.venv\Scripts\python.exe -m streamlit run app.py
+
+PARA CONFERIR TESTES
+.\.venv\Scripts\python.exe -m pytest tests -q
+
+OBSERVACOES
+- Valores de teste so devem ser usados para avaliar a configuracao escolhida na CV,
+  e nao para decidir repetidamente qual hiperparametro usar.
+- Veja acuracia, F1 macro e sensibilidade para readmissao precoce (<30).
+  Maior acuracia pode esconder piora nessa classe.
+- Se desejar dar mais importancia a identificacao de classes raras, rode
+  uma avaliacao separada com --criterio f1_macro.
+- Acuracia de 85% nao e garantida para a classificacao de 3 classes.
+- Nao use --quick para relatar resultados finais.
+- Esta atualizacao NAO inclui dados clinicos nem modelos ja treinados.

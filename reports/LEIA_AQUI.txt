@@ -1,0 +1,5 @@
+Os resultados de treinamento e as figuras serao criados em reports/ pelo comando:
+  python -m scripts.treinar_modelos
+Para atualizar Word, PDF e slides apos o treinamento:
+  python -m scripts.gerar_relatorio
+  python -m scripts.gerar_slides

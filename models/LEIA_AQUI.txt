@@ -1,0 +1,3 @@
+Os modelos treinados serao gerados em models/ pelo comando:
+  python -m scripts.treinar_modelos
+Execute a partir da pasta principal, com o ambiente do projeto configurado.

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 830" role="img" aria-label="Fluxograma da metodologia de classificacao de readmissao">
+<rect width="1120" height="830" rx="24" fill="#F4F8FC"/>
+<text x="40" y="48" font-family="Arial" font-size="28" font-weight="700" fill="#112849">METODOLOGIA DA CLASSIFICAÇÃO</text>
+<text x="40" y="72" font-family="Arial" font-size="15" fill="#53708D">Fluxo reproduzível: da base bruta à avaliação final</text>
+<rect x="40" y="90" width="510" height="133" rx="17" fill="white" stroke="#D4E2EF" stroke-width="2"/>
+<rect x="40" y="90" width="9" height="133" rx="4" fill="#2B6F94"/>
+<circle cx="85" cy="133" r="25" fill="#2B6F94"/>
+<text x="85" y="139" font-family="Arial" font-size="17" font-weight="bold" fill="white" text-anchor="middle">01</text>
+<text x="128" y="137" font-family="Arial" font-size="19" font-weight="700" fill="#1B3657">BASE BRUTA</text>
+<text x="62" y="189" font-family="Arial" font-size="15" fill="#4C6580">UCI 296 · 101.766 encontros · 50 colunas</text>
+<rect x="570" y="90" width="510" height="133" rx="17" fill="white" stroke="#D4E2EF" stroke-width="2"/>
+<rect x="570" y="90" width="9" height="133" rx="4" fill="#226A87"/>
+<circle cx="615" cy="133" r="25" fill="#226A87"/>
+<text x="615" y="139" font-family="Arial" font-size="17" font-weight="bold" fill="white" text-anchor="middle">02</text>
+<text x="658" y="137" font-family="Arial" font-size="19" font-weight="700" fill="#1B3657">AUDITORIA / LIMPEZA</text>
+<text x="592" y="189" font-family="Arial" font-size="15" fill="#4C6580">Ausências · duplicatas · elegibilidade</text>
+<rect x="40" y="272" width="510" height="133" rx="17" fill="white" stroke="#D4E2EF" stroke-width="2"/>
+<rect x="40" y="272" width="9" height="133" rx="4" fill="#1C6C8B"/>
+<circle cx="85" cy="315" r="25" fill="#1C6C8B"/>
+<text x="85" y="321" font-family="Arial" font-size="17" font-weight="bold" fill="white" text-anchor="middle">03</text>
+<text x="128" y="319" font-family="Arial" font-size="19" font-weight="700" fill="#1B3657">DIVISÃO TREINO / TESTE</text>
+<text x="62" y="371" font-family="Arial" font-size="15" fill="#4C6580">80%/20% por paciente · sem sobreposição</text>
+<rect x="570" y="272" width="510" height="133" rx="17" fill="white" stroke="#D4E2EF" stroke-width="2"/>
+<rect x="570" y="272" width="9" height="133" rx="4" fill="#116C84"/>
+<circle cx="615" cy="315" r="25" fill="#116C84"/>
+<text x="615" y="321" font-family="Arial" font-size="17" font-weight="bold" fill="white" text-anchor="middle">04</text>
+<text x="658" y="319" font-family="Arial" font-size="19" font-weight="700" fill="#1B3657">SELEÇÃO DE VARIÁVEIS</text>
+<text x="592" y="371" font-family="Arial" font-size="15" fill="#4C6580">Critérios justificados · somente no treino</text>
+<rect x="40" y="454" width="510" height="133" rx="17" fill="white" stroke="#D4E2EF" stroke-width="2"/>
+<rect x="40" y="454" width="9" height="133" rx="4" fill="#285B90"/>
+<circle cx="85" cy="497" r="25" fill="#285B90"/>
+<text x="85" y="503" font-family="Arial" font-size="17" font-weight="bold" fill="white" text-anchor="middle">05</text>
+<text x="128" y="501" font-family="Arial" font-size="19" font-weight="700" fill="#1B3657">PRÉ-PROCESSAMENTO</text>
+<text x="62" y="553" font-family="Arial" font-size="15" fill="#4C6580">Imputação · log1p · One-Hot · padronização</text>
+<rect x="570" y="454" width="510" height="133" rx="17" fill="white" stroke="#D4E2EF" stroke-width="2"/>
+<rect x="570" y="454" width="9" height="133" rx="4" fill="#3B588C"/>
+<circle cx="615" cy="497" r="25" fill="#3B588C"/>
+<text x="615" y="503" font-family="Arial" font-size="17" font-weight="bold" fill="white" text-anchor="middle">06</text>
+<text x="658" y="501" font-family="Arial" font-size="19" font-weight="700" fill="#1B3657">MODELOS</text>
+<text x="592" y="553" font-family="Arial" font-size="15" fill="#4C6580">Regressão Logística · Árvore · Floresta</text>
+<rect x="40" y="636" width="510" height="133" rx="17" fill="white" stroke="#D4E2EF" stroke-width="2"/>
+<rect x="40" y="636" width="9" height="133" rx="4" fill="#39528A"/>
+<circle cx="85" cy="679" r="25" fill="#39528A"/>
+<text x="85" y="685" font-family="Arial" font-size="17" font-weight="bold" fill="white" text-anchor="middle">07</text>
+<text x="128" y="683" font-family="Arial" font-size="19" font-weight="700" fill="#1B3657">VALIDAÇÃO E GRID SEARCH</text>
+<text x="62" y="735" font-family="Arial" font-size="15" fill="#4C6580">3 folds agrupados · melhores parâmetros</text>
+<rect x="570" y="636" width="510" height="133" rx="17" fill="white" stroke="#D4E2EF" stroke-width="2"/>
+<rect x="570" y="636" width="9" height="133" rx="4" fill="#0C7778"/>
+<circle cx="615" cy="679" r="25" fill="#0C7778"/>
+<text x="615" y="685" font-family="Arial" font-size="17" font-weight="bold" fill="white" text-anchor="middle">08</text>
+<text x="658" y="683" font-family="Arial" font-size="19" font-weight="700" fill="#1B3657">AVALIAÇÃO FINAL</text>
+<text x="592" y="735" font-family="Arial" font-size="15" fill="#4C6580">F1 macro · AUROC · matriz de confusão</text>
+<path d="M550 156 H570" stroke="#567C9E" stroke-width="3" fill="none"/>
+<path d="M568 150 L577 156 L568 162" fill="#567C9E"/>
+<path d="M550 338 H570" stroke="#567C9E" stroke-width="3" fill="none"/>
+<path d="M568 332 L577 338 L568 344" fill="#567C9E"/>
+<path d="M550 520 H570" stroke="#567C9E" stroke-width="3" fill="none"/>
+<path d="M568 514 L577 520 L568 526" fill="#567C9E"/>
+<path d="M550 702 H570" stroke="#567C9E" stroke-width="3" fill="none"/>
+<path d="M568 696 L577 702 L568 708" fill="#567C9E"/>
+<path d="M820 223 V268 H310 V284" stroke="#7190AF" stroke-width="2.5" fill="none" stroke-dasharray="6,5"/>
+<path d="M820 405 V450 H310 V466" stroke="#7190AF" stroke-width="2.5" fill="none" stroke-dasharray="6,5"/>
+<path d="M820 587 V632 H310 V648" stroke="#7190AF" stroke-width="2.5" fill="none" stroke-dasharray="6,5"/>
+</svg>

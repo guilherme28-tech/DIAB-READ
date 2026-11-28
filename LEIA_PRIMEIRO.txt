@@ -1,0 +1,8 @@
+DIAB-READ — pacote completo para GitHub (sem commits)
+
+1. Abra README.md e COMO_EXECUTAR.txt para rodar o projeto.
+2. Para publicar no GitHub, leia docs/GITHUB_PUBLICACAO.md.
+3. O .gitignore ja esta configurado e os testes estao em tests/.
+4. O pacote NAO inclui dados CSV de pacientes, modelos treinados, venv ou credenciais.
+5. Materiais de apoio para os cinco integrantes estao em docs/apresentacoes/.
+6. Nao ha arquivos .bat nem pasta .git. Crie o repositorio e commits no seu computador.

@@ -1,0 +1,91 @@
+# ============================================================
+# DIAB-READ — arquivos locais que NAO devem ir ao GitHub
+# ============================================================
+
+# Python / caches / compilacao
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.pytype/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Ambientes virtuais / configuracoes de editores
+.venv/
+venv/
+env/
+ENV/
+.vscode/
+.idea/
+*.code-workspace
+
+# Segredos / configuracoes privadas
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+**/secrets.toml
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# Dados clinicos: manter somente instrucoes, jamais CSV ou ZIP original
+/data/raw/*
+!/data/raw/LEIA_AQUI.txt
+/data/processed/
+/data/interim/
+/data/external/
+/data/cache/
+
+# Modelos treinados e resultados locais: gerar ao clonar
+/models/*
+!/models/LEIA_AQUI.txt
+/reports/*
+!/reports/LEIA_AQUI.txt
+
+# Arquivos temporarios e gerados
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*.orig
+*.sqlite
+*.sqlite3
+*.db
+.ipynb_checkpoints/
+__pypackages__/
+.cache/
+/tmp/
+/temp/
+
+# Artefatos de conferência de documentos
+/docs/_qa_*/
+/docs/_render_*/
+/docs/_tmp_*/
+/docs/~$*
+~$*
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Arquivos compactados criados localmente (exceto referencias versionadas)
+*.rar
+*.7z
+*.zip

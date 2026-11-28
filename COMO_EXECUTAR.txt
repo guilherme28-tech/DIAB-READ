@@ -1,0 +1,78 @@
+# COMO EXECUTAR O DIAB-READ NO WINDOWS
+
+Projeto de classificacao de readmissao hospitalar em pacientes com diabetes.
+Apresentacao: 30/11/2026.
+
+1. Extraia TODO o ZIP. Abra a pasta projeto_diabetes_bigdata no VS Code.
+2. Instale Python 3.11 ou 3.12 (64 bits). No VS Code, abra Terminal > Novo Terminal.
+3. Verifique se o terminal esta DENTRO da pasta projeto_diabetes_bigdata, onde existe app.py.
+4. No PowerShell, execute os comandos UM POR VEZ, na ordem:
+
+   py --version
+   py -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install --upgrade pip
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+   .\.venv\Scripts\python.exe -m scripts.baixar_dados
+   .\.venv\Scripts\python.exe -m scripts.treinar_modelos
+   .\.venv\Scripts\python.exe -m scripts.gerar_relatorio
+   .\.venv\Scripts\python.exe -m scripts.gerar_slides
+   .\.venv\Scripts\python.exe -m scripts.diagnostico
+   .\.venv\Scripts\python.exe -m streamlit run app.py
+
+5. Abra no navegador o endereco indicado pelo Streamlit (geralmente http://localhost:8501).
+6. Para encerrar, pressione Ctrl+C no terminal.
+
+IMPORTANTE: a base de dados original NAO acompanha este ZIP. O comando
+scripts.baixar_dados tenta baixar o ZIP da UCI automaticamente. Se nao conseguir:
+- Visite https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008
+- Coloque o ZIP baixado em data/raw/ (sem extrair) OU extraia
+  diabetic_data.csv e IDS_mapping.csv diretamente para data/raw/.
+- Repita o comando de baixar os dados e prossiga com o treinamento.
+- A base oficial tem 101.766 linhas e 50 colunas.
+
+DEPOIS DA PRIMEIRA EXECUCAO: para apenas abrir o painel, entre na pasta do
+projeto no terminal e execute:
+   .\.venv\Scripts\python.exe -m streamlit run app.py
+
+Para refazer o treino e atualizar o material de apresentacao:
+   .\.venv\Scripts\python.exe -m scripts.treinar_modelos
+   .\.venv\Scripts\python.exe -m scripts.gerar_relatorio
+   .\.venv\Scripts\python.exe -m scripts.gerar_slides
+
+Para conferir os materiais:
+   .\.venv\Scripts\python.exe -m scripts.diagnostico
+
+Para verificar os testes automatizados:
+   .\.venv\Scripts\python.exe -m pytest tests -q
+
+Os arquivos DOCX, PDF e PPTX ficam em docs/. As metricas finais devem vir de
+uma execucao COMPLETA com os dados reais; nao use o modo --quick na apresentacao.
+Se `py` nao for reconhecido, instale Python e confirme que o Python Launcher
+esta disponivel, ou utilize `python -m venv .venv` se `python --version` funcionar.
+
+LEIA o README.md para contexto, metodologia, requisitos e limitacoes.
+
+EDITAR O FLUXOGRAMA
+-------------------
+No painel Streamlit, baixe fluxograma.drawio pelo botao "Baixar diagrama editavel".
+Acesse https://app.diagrams.net/, escolha Dispositivo e use:
+Arquivo > Abrir de > Dispositivo > fluxograma.drawio.
+O roteiro de explicacao esta em docs/GUIA_DO_DIAGRAMA.md.
+
+
+OTIMIZACAO OPCIONAL (NOVA)
+-------------------------
+Antes de executar, instale os requisitos e baixe a base original, como acima.
+
+.\.venv\Scripts\python.exe -m scripts.treinar_modelos --perfil otimizado --criterio acuracia --tuning-max-rows 15000 --n-jobs 2
+.\.venv\Scripts\python.exe -m scripts.gerar_relatorio
+.\.venv\Scripts\python.exe -m scripts.gerar_slides
+.\.venv\Scripts\python.exe -m streamlit run app.py
+
+Para dar prioridade a readmissoes raras e F1-macro, use --criterio f1_macro.
+Nao existe garantia de 85% de acuracia em 3 classes. Ver docs/GUIA_OTIMIZACAO.md.
+
+PUBLICAR NO GITHUB
+-----------------
+Veja docs/GITHUB_PUBLICACAO.md para configurar o repositorio, revisar os arquivos, fazer o primeiro commit, enviar ao GitHub e convidar o grupo.
+Para colaborar, leia CONTRIBUTING.md. Os CSVs/modelos sao gerados localmente e NAO vao para o GitHub.

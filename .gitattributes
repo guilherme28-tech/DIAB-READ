@@ -1,0 +1,14 @@
+# Regras de texto para evitar ruído de CRLF/LF entre Windows e Linux
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.txt text eol=lf
+*.drawio text eol=lf
+*.svg text eol=lf
+*.png binary
+*.pdf binary
+*.docx binary
+*.pptx binary
+*.xlsx binary
